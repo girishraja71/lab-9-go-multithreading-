@@ -12,21 +12,15 @@ A hands-on lab that shows how concurrency works in Go, using a simple bank accou
 ## Project structure
 
 ```
-go-multithreading-lab-main/
-├── part3_sequential/   # Part 3: Basic sequential operations
-│   ├── go.mod
-│   └── main.go
-├── part4_race/         # Part 4: Concurrent operations (race condition)
-│   ├── go.mod
-│   └── main.go
-├── part5_channel/      # Part 5: Channel-based transaction processing
-│   ├── go.mod
-│   └── main.go
-├── part6_mutex/        # Part 6: Concurrent operations with mutex
-│   ├── go.mod
-│   └── main.go
-├── Screenshot/         # Output screenshots for each part
-└── README.md
+lab-9-go-multithreading-/
+├── README.md
+└── go-multithreading-lab-main/
+    └── go-multithreading-lab-main/
+        ├── part3_sequential/   # Part 3: Basic sequential operations
+        ├── part4_race/         # Part 4: Concurrent operations (race condition)
+        ├── part5_channel/      # Part 5: Channel-based transaction processing
+        ├── part6_mutex/        # Part 6: Concurrent operations with mutex
+        └── Screenshot/         # Output screenshots for each part
 ```
 
 ## Requirements
@@ -39,8 +33,8 @@ go-multithreading-lab-main/
 Clone the repository, then run each part from its own folder:
 
 ```bash
-git clone https://github.com/<your-username>/go-multithreading-lab.git
-cd go-multithreading-lab
+git clone https://github.com/girishraja71/lab-9-go-multithreading-.git
+cd lab-9-go-multithreading-/go-multithreading-lab-main/go-multithreading-lab-main
 
 cd part3_sequential && go run main.go && cd ..
 cd part4_race       && go run main.go && cd ..
@@ -69,7 +63,7 @@ Two withdrawals run one after the other: a $700 phone transfer, then a $500 ATM 
 Final Balance: $300
 ```
 
-![Part 3 output](Screenshot/part3_sequential.png)
+![Part 3 output](go-multithreading-lab-main/go-multithreading-lab-main/Screenshot/part3_sequential.png)
 
 ### Part 4: Concurrent operations (race condition)
 
@@ -83,7 +77,7 @@ Final Balance: $-200 (May be incorrect due to race condition)
 
 A short `time.Sleep` between the check and the update makes the race easy to reproduce. This is a classic "check-then-act" bug.
 
-![Part 4 output](Screenshot/part4_race.png)
+![Part 4 output](go-multithreading-lab-main/go-multithreading-lab-main/Screenshot/part4_race.png)
 
 ### Part 5: Channel-based transaction processing
 
@@ -96,7 +90,7 @@ Instead of letting many goroutines touch the balance, every transaction is sent 
 | Online Purchase  | $200    | Approved |
 | Salary Deposit   | -$1500  | Deposit  |
 
-![Part 5 output](Screenshot/part5_channel.png)
+![Part 5 output](go-multithreading-lab-main/go-multithreading-lab-main/Screenshot/part5_channel.png)
 
 > **Note:** `main()` closes the channel and returns without waiting for the processor to finish, so the program can exit before the last transaction and the final summary print (as in the screenshot). Adding a `sync.WaitGroup` or a `done` channel would make sure everything is processed.
 
@@ -113,7 +107,7 @@ Final Balance: $1300 (Guaranteed correct with mutex)
 
 The order of the goroutines can change from run to run, but the balance stays correct and is never overdrawn.
 
-![Part 6 output](Screenshot/part6_mutex.png)
+![Part 6 output](go-multithreading-lab-main/go-multithreading-lab-main/Screenshot/part6_mutex.png)
 
 ## Comparison
 
